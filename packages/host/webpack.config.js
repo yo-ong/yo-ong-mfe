@@ -1,6 +1,7 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const { ModuleFederationPlugin } = require('webpack').container;
 const path = require('path');
+const webpack = require('webpack');
 const { PORTS, REMOTE_URLS, moduleRules, resolve, sharedDeps } = require('../../config/webpack.common');
 
 /** @type {import('webpack').Configuration} */
@@ -20,13 +21,11 @@ module.exports = {
   plugins: [
     new ModuleFederationPlugin({
       name: 'host',
-      remotes: {
-        remoteMain:    `remoteMain@${REMOTE_URLS.remoteMain}`,
-        remoteBoard:   `remoteBoard@${REMOTE_URLS.remoteBoard}`,
-        remoteGallery: `remoteGallery@${REMOTE_URLS.remoteGallery}`,
-        remoteAbout:   `remoteAbout@${REMOTE_URLS.remoteAbout}`,
-      },
+      remotes: {},
       shared: sharedDeps,
+    }),
+    new webpack.DefinePlugin({
+      __REMOTE_URLS__: JSON.stringify(REMOTE_URLS),
     }),
     new HtmlWebpackPlugin({ template: './public/index.html' }),
   ],

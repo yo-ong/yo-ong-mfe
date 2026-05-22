@@ -1,25 +1,26 @@
 import { lazy, Suspense, type JSX } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { MainLayout } from './layouts/MainLayout';
+import { loadRemote, type RemotePage } from './loadRemote';
 
 const RemoteMainPage = lazy(async () => {
-  const mod = await import('remoteMain/Page');
-  return { default: mod.Page };
+  const { Page } = await loadRemote<RemotePage>('remoteMain', './Page');
+  return { default: Page };
 });
 
 const RemoteBoardPage = lazy(async () => {
-  const mod = await import('remoteBoard/Page');
-  return { default: mod.Page };
+  const { Page } = await loadRemote<RemotePage>('remoteBoard', './Page');
+  return { default: Page };
 });
 
 const RemoteGalleryPage = lazy(async () => {
-  const mod = await import('remoteGallery/Page');
-  return { default: mod.Page };
+  const { Page } = await loadRemote<RemotePage>('remoteGallery', './Page');
+  return { default: Page };
 });
 
 const RemoteAboutPage = lazy(async () => {
-  const mod = await import('remoteAbout/Page');
-  return { default: mod.Page };
+  const { Page } = await loadRemote<RemotePage>('remoteAbout', './Page');
+  return { default: Page };
 });
 
 export function App(): JSX.Element {
