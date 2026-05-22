@@ -14,7 +14,7 @@ const PORTS = {
 const REMOTE_URLS = Object.fromEntries(
   Object.entries(PORTS)
     .filter(([key]) => key !== 'host')
-    .map(([key, port]) => [key, `http://localhost:${port}/remoteEntry.js`]),
+    .map(([key, port]) => [key, `http://localhost:${port}`]),
 );
 
 /** ts-loader + Tailwind/PostCSS CSS 처리 규칙 */

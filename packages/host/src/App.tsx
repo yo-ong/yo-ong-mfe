@@ -1,26 +1,25 @@
 import { lazy, Suspense, type JSX } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import type { ComponentType } from 'react';
+import { importRemote } from '@module-federation/utilities';
 import { MainLayout } from './layouts/MainLayout';
 
-const RemoteMainPage = lazy(async () => {
-  const mod = await import('remoteMain/Page');
-  return { default: mod.Page };
-});
+type RemoteModule = { Page: ComponentType };
 
-const RemoteBoardPage = lazy(async () => {
-  const mod = await import('remoteBoard/Page');
-  return { default: mod.Page };
-});
+function createRemotePage(scope: string): ReturnType<typeof lazy> {
+  return lazy(() =>
+    importRemote<RemoteModule>({
+      url: __REMOTE_URLS__[scope],
+      scope,
+      module: './Page',
+    }).then(mod => ({ default: mod.Page }))
+  );
+}
 
-const RemoteGalleryPage = lazy(async () => {
-  const mod = await import('remoteGallery/Page');
-  return { default: mod.Page };
-});
-
-const RemoteAboutPage = lazy(async () => {
-  const mod = await import('remoteAbout/Page');
-  return { default: mod.Page };
-});
+const RemoteMainPage    = createRemotePage('remoteMain');
+const RemoteBoardPage   = createRemotePage('remoteBoard');
+const RemoteGalleryPage = createRemotePage('remoteGallery');
+const RemoteAboutPage   = createRemotePage('remoteAbout');
 
 export function App(): JSX.Element {
   return (
