@@ -1,0 +1,17 @@
+{
+  "name": "my-mfe",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "host": "pnpm --filter @my-mfe/host dev",
+    "main": "pnpm --filter @my-mfe/remote-main dev",
+    "board": "pnpm --filter @my-mfe/remote-board dev",
+    "gallery": "pnpm --filter @my-mfe/remote-gallery dev",
+    "about": "pnpm --filter @my-mfe/remote-about dev",
+    "build": "pnpm -r --parallel build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0"
+}
